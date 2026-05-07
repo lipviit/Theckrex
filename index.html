@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Rex Informática | Manutenção de Computadores em Recife</title>
+<meta name="description" content="Técnico em informática em Recife. Formatação, remoção de vírus, upgrade de hardware e muito mais. Atendimento no mesmo dia, orçamento grátis via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00FF7F;
+    --green-dark: #00CC66;
+    --green-glow: rgba(0,255,127,0.18);
+    --bg: #080C0A;
+    --bg2: #0D1410;
+    --bg3: #111916;
+    --surface: #141F19;
+    --surface2: #1A2820;
+    --border: rgba(0,255,127,0.12);
+    --text: #E8F5EE;
+    --muted: #8BA99A;
+    --white: #FFFFFF;
+    --wpp: #25D366;
+    --wpp-dark: #1DA851;
+    --red: #FF3D3D;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* TYPOGRAPHY */
+  h1,h2,h3,h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* GRID LINES BACKGROUND */
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,127,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,127,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 24px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,12,10,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--bg);
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .logo-text span { color: var(--green); }
+
+  .nav-cta {
+    background: var(--wpp);
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-cta:hover { background: var(--wpp-dark); transform: translateY(-1px); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-cta span { display: none; }
+    .nav-cta { padding: 10px 14px; }
+  }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 24px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,255,127,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,200,100,0.06) 0%, transparent 60%),
+      var(--bg);
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,255,127,0.08);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse-dot 1.8s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.3); }
+  }
+
+  .hero-title {
+    font-size: clamp(46px, 10vw, 96px);
+    color: var(--white);
+    margin-bottom: 24px;
+    text-shadow: 0 0 60px rgba(0,255,127,0.12);
+  }
+
+  .hero-title .highlight {
+    color: var(--green);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-title .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0; right: 0;
+    height: 3px;
+    background: var(--green);
+    border-radius: 2px;
+    opacity: 0.5;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 3vw, 21px);
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 56px;
+  }
+
+  .btn-wpp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--wpp);
+    color: var(--white);
+    text-decoration: none;
+    padding: 18px 36px;
+    border-radius: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    box-shadow: 0 0 30px rgba(37,211,102,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-wpp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn-wpp:hover { background: var(--wpp-dark); transform: translateY(-3px); box-shadow: 0 8px 40px rgba(37,211,102,0.4); }
+  .btn-wpp:hover::before { opacity: 1; }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    padding: 18px 36px;
+    border-radius: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    border: 2px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(32px, 6vw, 52px);
+    color: var(--green);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  /* URGENCY BAR */
+  .urgency-bar {
+    background: linear-gradient(90deg, #1A2A1C, #0F2015, #1A2A1C);
+    border-top: 1px solid rgba(0,255,127,0.2);
+    border-bottom: 1px solid rgba(0,255,127,0.2);
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 0.04em;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ticker-wrap {
+    display: flex;
+    gap: 80px;
+    animation: ticker 22s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION BASE */
+  section { position: relative; overflow: hidden; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-pad { padding: 96px 0; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid rgba(0,255,127,0.25);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(36px, 6vw, 64px);
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .section-header { margin-bottom: 60px; }
+  .section-header.centered { text-align: center; }
+  .section-header.centered .section-sub { margin: 0 auto; }
+
+  /* BENEFITS STRIP */
+  #benefits {
+    background: var(--bg2);
+    padding: 56px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+  }
+
+  .benefit-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .benefit-icon {
+    width: 48px; height: 48px;
+    flex-shrink: 0;
+    background: var(--green-glow);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .benefit-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .benefit-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* SERVICES */
+  #servicos { background: var(--bg); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.25s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(0,255,127,0.3);
+    background: var(--surface2);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-emoji {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .service-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .service-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--green);
+  }
+
+  .service-price small {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    display: block;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .service-tag {
+    background: rgba(0,255,127,0.08);
+    border: 1px solid rgba(0,255,127,0.2);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .service-tag.hot {
+    background: rgba(255,61,61,0.08);
+    border-color: rgba(255,61,61,0.2);
+    color: var(--red);
+  }
+
+  /* COMBOS */
+  #combos {
+    background: var(--bg2);
+    padding: 96px 0;
+  }
+
+  .combos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .combo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .combo-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,0.6); }
+
+  .combo-card.featured {
+    border-color: rgba(0,255,127,0.4);
+    background: linear-gradient(160deg, var(--surface2) 0%, var(--surface) 100%);
+    box-shadow: 0 0 0 1px rgba(0,255,127,0.15), 0 0 60px rgba(0,255,127,0.06);
+    position: relative;
+    transform: scale(1.03);
+  }
+
+  .combo-card.featured:hover { transform: scale(1.03) translateY(-6px); }
+
+  .combo-badge-popular {
+    background: var(--green);
+    color: var(--bg);
+    text-align: center;
+    padding: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .combo-header {
+    padding: 32px 28px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .combo-icon { font-size: 40px; margin-bottom: 12px; }
+
+  .combo-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 30px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .combo-tagline {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .combo-body { padding: 28px; }
+
+  .combo-price-wrap { margin-bottom: 24px; }
+
+  .combo-original {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .combo-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 48px;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .combo-price-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .combo-items {
+    list-style: none;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .combo-items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .combo-items li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .btn-combo {
+    display: block;
+    background: var(--wpp);
+    color: var(--white);
+    text-decoration: none;
+    text-align: center;
+    padding: 16px;
+    border-radius: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-combo:hover { background: var(--wpp-dark); transform: translateY(-2px); }
+
+  .btn-combo.secondary {
+    background: transparent;
+    border: 2px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-combo.secondary:hover { border-color: var(--green); color: var(--green); }
+
+  /* ABOUT */
+  #sobre {
+    background: var(--bg);
+    padding: 96px 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card-main {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card-main::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,255,127,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .about-avatar {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    margin: 0 auto 20px;
+  }
+
+  .about-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .about-role {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .about-mini-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  .mini-stat {
+    text-align: center;
+  }
+
+  .mini-stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .mini-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .about-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .chip {
+    background: rgba(0,255,127,0.07);
+    border: 1px solid rgba(0,255,127,0.18);
+    color: var(--green);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* BEFORE/AFTER */
+  #antes-depois {
+    background: var(--bg2);
+    padding: 96px 0;
+  }
+
+  .ba-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .ba-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .ba-label {
+    padding: 12px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ba-label.before {
+    background: rgba(255,61,61,0.08);
+    color: #FF6B6B;
+    border-bottom: 1px solid rgba(255,61,61,0.15);
+  }
+
+  .ba-label.after {
+    background: rgba(0,255,127,0.06);
+    color: var(--green);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ba-body { padding: 24px 20px; }
+
+  .ba-body p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .ba-body strong { color: var(--text); }
+
+  /* TESTIMONIALS */
+  #depoimentos {
+    background: var(--bg);
+    padding: 96px 0;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: transform 0.2s;
+    position: relative;
+  }
+
+  .review-card:hover { transform: translateY(-3px); }
+
+  .review-stars {
+    color: #FFD700;
+    font-size: 18px;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+
+  .review-text {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-dark), #006633);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--bg);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--white);
+  }
+
+  .author-tag {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .google-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+  }
+
+  .review-card:nth-child(2) .author-avatar { background: linear-gradient(135deg, #0066CC, #003388); }
+  .review-card:nth-child(3) .author-avatar { background: linear-gradient(135deg, #CC6600, #884400); }
+  .review-card:nth-child(4) .author-avatar { background: linear-gradient(135deg, #660099, #330066); }
+  .review-card:nth-child(5) .author-avatar { background: linear-gradient(135deg, #006699, #003355); }
+  .review-card:nth-child(6) .author-avatar { background: linear-gradient(135deg, #993300, #661100); }
+
+  /* HOW IT WORKS */
+  #como-funciona {
+    background: var(--bg2);
+    padding: 96px 0;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+  }
+
+  @media (max-width: 768px) {
+    .steps-grid::before { display: none; }
+    .steps-grid { gap: 32px; }
+  }
+
+  .step-item {
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .step-num {
+    width: 64px; height: 64px;
+    background: var(--surface);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    color: var(--green);
+    margin: 0 auto 20px;
+    position: relative;
+    z-index: 1;
+    background: var(--bg2);
+    box-shadow: 0 0 0 6px var(--bg2);
+  }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FAQ */
+  #faq {
+    background: var(--bg);
+    padding: 96px 0;
+  }
+
+  .faq-list {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    padding: 20px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+    transition: color 0.2s;
+  }
+
+  .faq-question:hover { color: var(--green); }
+
+  .faq-toggle {
+    font-size: 24px;
+    color: var(--green);
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.25s;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .faq-answer-inner {
+    padding: 0 24px 20px;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .faq-item.open .faq-answer { max-height: 400px; }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+  /* CONTACT / CTA SECTION */
+  #contato {
+    background: var(--bg2);
+    padding: 96px 0;
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
+    border: 1px solid rgba(0,255,127,0.25);
+    border-radius: 24px;
+    padding: 72px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,255,127,0.06);
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 300px;
+    background: radial-gradient(ellipse, rgba(0,255,127,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    .cta-box { padding: 48px 24px; }
+  }
+
+  .cta-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid rgba(0,255,127,0.25);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .cta-title {
+    font-size: clamp(36px, 7vw, 72px);
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .cta-sub {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .cta-info-item span:first-child {
+    font-size: 18px;
+  }
+
+  .cta-info-item strong {
+    color: var(--text);
+  }
+
+  /* FLOATING WPP BUTTON */
+  .floating-wpp {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    width: 64px;
+    height: 64px;
+    background: var(--wpp);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    animation: float-wpp 2.8s ease-in-out infinite;
+    transition: transform 0.2s;
+    text-decoration: none;
+  }
+
+  .floating-wpp:hover { transform: scale(1.12); animation: none; }
+
+  @keyframes float-wpp {
+    0%,100% { transform: translateY(0); box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+    50% { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(37,211,102,0.6); }
+  }
+
+  .floating-wpp svg { width: 34px; height: 34px; fill: white; }
+
+  .floating-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--wpp);
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* FOOTER */
+  footer {
+    background: #050805;
+    border-top: 1px solid var(--border);
+    padding: 48px 24px 32px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 24px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--green); }
+
+  .footer-copy {
+    font-size: 13px;
+    color: #3A5045;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .combos-grid { grid-template-columns: 1fr; }
+    .combo-card.featured { transform: none; }
+    .combo-card.featured:hover { transform: translateY(-6px); }
+    .services-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+
+  /* PRICE TABLE compact row */
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .price-row:last-child { border-bottom: none; }
+
+  .price-row-name {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .price-row-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--green);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="logo-icon">TR</div>
+    <div class="logo-text">Tech <span>Rex</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#combos">Combos</a></li>
+    <li><a href="#depoimentos">Avaliações</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5581997431353?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento%20grátis." class="nav-cta" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>Falar no WhatsApp</span>
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Atendendo em Recife e Região Metropolitana
+    </div>
+    <h1 class="hero-title">
+      Computador lento?<br>
+      <span class="highlight">Resolvo hoje mesmo.</span>
+    </h1>
+    <p class="hero-subtitle">
+      Formatação, remoção de vírus, upgrade de hardware e muito mais. 
+      Atendimento <strong>rápido, confiável</strong> e com <strong>preço justo</strong> — 
+      direto pelo WhatsApp, sem enrolação.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5581997431353?text=Olá!%20Preciso%20de%20ajuda%20com%20meu%20computador.%20Pode%20me%20ajudar?" class="btn-wpp" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Orçamento Grátis Agora
+      </a>
+      <a href="#servicos" class="btn-outline">
+        Ver Serviços ↓
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">500+</span>
+        <span class="stat-label">Clientes atendidos</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">5★</span>
+        <span class="stat-label">Avaliação média</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">7+</span>
+        <span class="stat-label">Anos de experiência</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">24h</span>
+        <span class="stat-label">Prazo máximo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY TICKER -->
+<div class="urgency-bar">
+  <div class="ticker-wrap" aria-hidden="true">
+    <span>🔥 Atendimento no mesmo dia &nbsp;·&nbsp;</span>
+    <span>✅ Orçamento 100% grátis &nbsp;·&nbsp;</span>
+    <span>🛡️ Garantia em todos os serviços &nbsp;·&nbsp;</span>
+    <span>📍 Recife e região metropolitana &nbsp;·&nbsp;</span>
+    <span>⚡ Resposta em minutos pelo WhatsApp &nbsp;·&nbsp;</span>
+    <span>💳 PIX · Cartão · Dinheiro &nbsp;·&nbsp;</span>
+    <span>🔥 Atendimento no mesmo dia &nbsp;·&nbsp;</span>
+    <span>✅ Orçamento 100% grátis &nbsp;·&nbsp;</span>
+    <span>🛡️ Garantia em todos os serviços &nbsp;·&nbsp;</span>
+    <span>📍 Recife e região metropolitana &nbsp;·&nbsp;</span>
+    <span>⚡ Resposta em minutos pelo WhatsApp &nbsp;·&nbsp;</span>
+    <span>💳 PIX · Cartão · Dinheiro &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="container">
+    <div class="benefits-grid">
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">⚡</div>
+        <div>
+          <div class="benefit-title">Atendimento Rápido</div>
+          <div class="benefit-desc">Resolvo na maioria dos casos no mesmo dia. Sem ficar dias esperando.</div>
+        </div>
+      </div>
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">💰</div>
+        <div>
+          <div class="benefit-title">Preço Justo</div>
+          <div class="benefit-desc">Orçamento transparente, sem surpresas. Você aprova antes de qualquer cobrança.</div>
+        </div>
+      </div>
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">🛡️</div>
+        <div>
+          <div class="benefit-title">Serviço Garantido</div>
+          <div class="benefit-desc">Todos os serviços têm garantia. Se não funcionar, devolvo ou refaço.</div>
+        </div>
+      </div>
+      <div class="benefit-card fade-up">
+        <div class="benefit-icon">📲</div>
+        <div>
+          <div class="benefit-title">Suporte Direto</div>
+          <div class="benefit-desc">Fale diretamente com o técnico via WhatsApp, sem atendente ou robô.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicos" class="section-pad">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-label">O que eu faço</span>
+      <h2 class="section-title">Serviços & Preços</h2>
+      <p class="section-sub">Tudo que o seu computador precisa, com preço fixo e transparente. Orçamento sempre grátis.</p>
+    </div>
+    <div class="services-grid">
+
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20orçamento%20para%20Formatação%20de%20Computador." class="service-card fade-up" target="_blank" rel="noopener">
+        <span class="service-emoji">🖥️</span>
+        <div class="service-name">Formatação de Computador</div>
+        <div class="service-desc">Reinstalação do Windows, configuração completa, drivers e programas essenciais instalados. PC novo de novo.</div>
+        <div class="service-footer">
+          <div class="service-price">R$ 80<small>a partir de</small></div>
+          <span class="service-tag hot">🔥 Mais pedido</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20orçamento%20para%20Remoção%20de%20Vírus." class="service-card fade-up" target="_blank" rel="noopener">
+        <span class="service-emoji">🦠</span>
+        <div class="service-name">Remoção de Vírus & Malware</div>
+        <div class="service-desc">Limpeza total de vírus, malware, spyware e arquivos suspeitos. Computador protegido e seguro novamente.</div>
+        <div class="service-footer">
+          <div class="service-price">R$ 60<small>a partir de</small></div>
+          <span class="service-tag">Urgente</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20orçamento%20para%20Instalação%20de%20Programas." class="service-card fade-up" target="_blank" rel="noopener">
+        <span class="service-emoji">📦</span>
+        <div class="service-name">Instalação de Programas</div>
+        <div class="service-desc">Office, Adobe, AutoCAD, antivírus e qualquer software que você precisar. Tudo configurado e funcionando.</div>
+        <div class="service-footer">
+          <div class="service-price">R$ 30<small>a partir de</small></div>
+          <span class="service-tag">Rápido</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20orçamento%20para%20Instalação%20de%20Jogos." class="service-card fade-up" target="_blank" rel="noopener">
+        <span class="service-emoji">🎮</span>
+        <div class="service-name">Instalação de Jogos</div>
+        <div class="service-desc">Configuração e instalação de jogos com otimização de desempenho. Mais FPS, menos travamento.</div>
+        <div class="service-footer">
+          <div class="service-price">R$ 30<small>a partir de</small></div>
+          <span class="service-tag">Gamer</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20orçamento%20para%20Limpeza%20Interna." class="service-card fade-up" target="_blank" rel="noopener">
+        <span class="service-emoji">🧹</span>
+        <div class="service-name">Limpeza Interna</div>
+        <div class="service-desc">Remoção de poeira, limpeza dos componentes e aplicação de pasta térmica. Solução para superaquecimento.</div>
+        <div class="service-footer">
+          <div class="service-price">R$ 50<small>a partir de</small></div>
+          <span class="service-tag">Preventivo</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20orçamento%20para%20Troca%20de%20Pasta%20Térmica." class="service-card fade-up" target="_blank" rel="noopener">
+        <span class="service-emoji">🌡️</span>
+        <div class="service-name">Troca de Pasta Térmica</div>
+        <div class="service-desc">Substituição da pasta térmica do processador. Fundamental para reduzir temperatura e evitar danos.</div>
+        <div class="service-footer">
+          <div class="service-price">R$ 40<small>a partir de</small></div>
+          <span class="service-tag">Temperatura</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20orçamento%20para%20Upgrade%20de%20Hardware%20(SSD/RAM)." class="service-card fade-up" target="_blank" rel="noopener">
+        <span class="service-emoji">🚀</span>
+        <div class="service-name">Upgrade (SSD & Memória RAM)</div>
+        <div class="service-desc">Troque o HD por um SSD e transforme seu PC! Inicialização em segundos e velocidade multiplicada.</div>
+        <div class="service-footer">
+          <div class="service-price">R$ 50<small>mão de obra</small></div>
+          <span class="service-tag hot">💡 Recomendado</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20orçamento%20para%20Suporte%20Remoto." class="service-card fade-up" target="_blank" rel="noopener">
+        <span class="service-emoji">🌐</span>
+        <div class="service-name">Suporte Remoto</div>
+        <div class="service-desc">Resolvo seu problema sem sair de casa! Acesso seguro e rápido para configurações, erros e dúvidas.</div>
+        <div class="service-footer">
+          <div class="service-price">R$ 50<small>a partir de</small></div>
+          <span class="service-tag">Online</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20orçamento%20para%20Visita%20Técnica." class="service-card fade-up" target="_blank" rel="noopener">
+        <span class="service-emoji">🏠</span>
+        <div class="service-name">Visita Técnica (Domiciliar)</div>
+        <div class="service-desc">Vou até a sua casa ou empresa em Recife e região. Diagnóstico no local, sem precisar levar o equipamento.</div>
+        <div class="service-footer">
+          <div class="service-price">R$ 60<small>deslocamento</small></div>
+          <span class="service-tag">Recife & RM</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div style="text-align:center; margin-top: 48px;" class="fade-up">
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20saber%20mais%20sobre%20os%20serviços%20e%20preços." class="btn-wpp" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedir Orçamento pelo WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMBOS -->
+<section id="combos">
+  <div class="container">
+    <div class="section-header centered fade-up">
+      <span class="section-label">Economize mais</span>
+      <h2 class="section-title">Combos Especiais</h2>
+      <p class="section-sub">Serviços agrupados com desconto. Resolva tudo de uma vez e pague menos.</p>
+    </div>
+    <div class="combos-grid">
+
+      <!-- BÁSICO -->
+      <div class="combo-card fade-up">
+        <div class="combo-header">
+          <div class="combo-icon">🛠️</div>
+          <div class="combo-name">Combo Básico</div>
+          <div class="combo-tagline">Ideal para quem quer o essencial</div>
+        </div>
+        <div class="combo-body">
+          <div class="combo-price-wrap">
+            <div class="combo-original">De R$ 170</div>
+            <div class="combo-price">R$ 120</div>
+            <div class="combo-price-note">Economia de R$ 50 · Pagamento em até 2x</div>
+          </div>
+          <ul class="combo-items">
+            <li>Formatação completa do Windows</li>
+            <li>Instalação dos drivers e programas básicos</li>
+            <li>Remoção de vírus e malware</li>
+            <li>Limpeza de arquivos temporários</li>
+            <li>Suporte pós-serviço por 7 dias</li>
+          </ul>
+          <a href="https://wa.me/5581997431353?text=Olá!%20Tenho%20interesse%20no%20Combo%20Básico%20por%20R$%20120." class="btn-combo secondary" target="_blank" rel="noopener">Quero esse Combo</a>
+        </div>
+      </div>
+
+      <!-- COMPLETO (FEATURED) -->
+      <div class="combo-card featured fade-up">
+        <div class="combo-badge-popular">⭐ Mais Popular</div>
+        <div class="combo-header">
+          <div class="combo-icon">💎</div>
+          <div class="combo-name">Combo Completo</div>
+          <div class="combo-tagline">O mais escolhido pelos clientes</div>
+        </div>
+        <div class="combo-body">
+          <div class="combo-price-wrap">
+            <div class="combo-original">De R$ 270</div>
+            <div class="combo-price">R$ 180</div>
+            <div class="combo-price-note">Economia de R$ 90 · Pagamento em até 3x</div>
+          </div>
+          <ul class="combo-items">
+            <li>Formatação completa do Windows 10/11</li>
+            <li>Instalação de programas essenciais + Office</li>
+            <li>Remoção de vírus e limpeza profunda</li>
+            <li>Limpeza interna física + troca de pasta térmica</li>
+            <li>Diagnóstico de hardware completo</li>
+            <li>Backup dos seus arquivos antes de formatar</li>
+            <li>Suporte pós-serviço por 15 dias</li>
+          </ul>
+          <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20o%20Combo%20Completo%20por%20R$%20180!" class="btn-combo" target="_blank" rel="noopener">
+            Quero o Combo Completo 🔥
+          </a>
+        </div>
+      </div>
+
+      <!-- GAMER -->
+      <div class="combo-card fade-up">
+        <div class="combo-header">
+          <div class="combo-icon">🎮</div>
+          <div class="combo-name">Combo Gamer</div>
+          <div class="combo-tagline">Máximo desempenho para jogos</div>
+        </div>
+        <div class="combo-body">
+          <div class="combo-price-wrap">
+            <div class="combo-original">De R$ 220</div>
+            <div class="combo-price">R$ 150</div>
+            <div class="combo-price-note">Economia de R$ 70 · Pagamento em até 2x</div>
+          </div>
+          <ul class="combo-items">
+            <li>Formatação focada em desempenho</li>
+            <li>Instalação e configuração dos jogos</li>
+            <li>Otimização de FPS e configurações do sistema</li>
+            <li>Limpeza interna + troca de pasta térmica</li>
+            <li>Atualização de drivers de vídeo e som</li>
+            <li>Suporte pós-serviço por 10 dias</li>
+          </ul>
+          <a href="https://wa.me/5581997431353?text=Olá!%20Tenho%20interesse%20no%20Combo%20Gamer%20por%20R$%20150." class="btn-combo secondary" target="_blank" rel="noopener">Quero o Combo Gamer</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="como-funciona" class="section-pad">
+  <div class="container">
+    <div class="section-header centered fade-up">
+      <span class="section-label">Simples assim</span>
+      <h2 class="section-title">Como Funciona</h2>
+      <p class="section-sub">Do contato até o problema resolvido em 4 passos fáceis.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item fade-up">
+        <div class="step-num">1</div>
+        <div class="step-title">Manda Mensagem</div>
+        <div class="step-desc">Fale comigo pelo WhatsApp e descreva o problema. Respondo em minutos.</div>
+      </div>
+      <div class="step-item fade-up">
+        <div class="step-num">2</div>
+        <div class="step-title">Orçamento Grátis</div>
+        <div class="step-desc">Faço o diagnóstico e envio um orçamento claro. Sem surpresas.</div>
+      </div>
+      <div class="step-item fade-up">
+        <div class="step-num">3</div>
+        <div class="step-title">Aprova e Resolve</div>
+        <div class="step-desc">Você aprova o serviço. Atendo presencialmente ou de forma remota.</div>
+      </div>
+      <div class="step-item fade-up">
+        <div class="step-num">4</div>
+        <div class="step-title">PC Funcionando</div>
+        <div class="step-desc">Computador resolvido no mesmo dia com garantia e suporte pós-serviço.</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 60px;" class="fade-up">
+      <a href="https://wa.me/5581997431353?text=Olá!%20Quero%20começar%20agora.%20Me%20ajuda%20com%20meu%20computador?" class="btn-wpp" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Começar Agora — É Grátis
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="container section-pad">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <div class="about-card-main">
+          <div class="about-avatar">👨‍💻</div>
+          <div class="about-name">Tech Rex Informática</div>
+          <div class="about-role">Técnico em Informática · Recife–PE</div>
+          <div class="about-mini-stats">
+            <div class="mini-stat">
+              <div class="mini-stat-num">7+</div>
+              <div class="mini-stat-label">Anos</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-num">500+</div>
+              <div class="mini-stat-label">Clientes</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-num">100%</div>
+              <div class="mini-stat-label">Garantia</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-num">5★</div>
+              <div class="mini-stat-label">Avaliação</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text fade-up">
+        <span class="section-label">Nossa história</span>
+        <h2 class="section-title" style="margin-bottom: 24px;">Nascido e criado em Recife para resolver o seu problema</h2>
+        <p>Comecei na informática por paixão. Ainda adolescente, já era o "cara dos computadores" da família e do bairro. Com o tempo, o hobbie virou profissão e a profissão virou missão: <strong>fazer a tecnologia funcionar para as pessoas, não contra elas.</strong></p>
+        <p>Hoje, com mais de 7 anos de experiência e centenas de clientes atendidos em Recife e região metropolitana, a Tech Rex é conhecida por uma coisa: <strong>resolver mesmo</strong>. Sem enrolação, sem cobrar por serviço desnecessário, sem deixar o cliente na mão.</p>
+        <p>Cada computador que passa pela minha mão recebe o mesmo cuidado que eu teria com o meu próprio. <strong>Isso é o que me diferencia.</strong></p>
+        <div class="about-chips">
+          <span class="chip">✅ Transparência total</span>
+          <span class="chip">🔧 Diagnóstico honesto</span>
+          <span class="chip">📲 Suporte direto</span>
+          <span class="chip">🏆 Resultado garantido</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES / DEPOIS -->
+<section id="antes-depois">
+  <div class="container section-pad">
+    <div class="section-header centered fade-up">
+      <span class="section-label">Transformação real</span>
+      <h2 class="section-title">Antes e Depois</h2>
+      <p class="section-sub">Veja o que acontece com os computadores dos clientes após o serviço.</p>
+    </div>
+    <div class="ba-grid">
+
+      <div class="ba-card fade-up">
+        <div class="ba-label before">❌ Antes</div>
+        <div class="ba-body"><p><strong>Notebook demorando 12 minutos para ligar.</strong> Cheio de vírus, programas desnecessários e HD quase sem espaço. O cliente estava prestes a comprar um computador novo.</p></div>
+        <div class="ba-label after">✅ Depois</div>
+        <div class="ba-body"><p><strong>Mesma máquina ligando em 30 segundos.</strong> Formatação + instalação de SSD. O cliente economizou mais de R$ 2.000 em um equipamento novo.</p></div>
+      </div>
+
+      <div class="ba-card fade-up">
+        <div class="ba-label before">❌ Antes</div>
+        <div class="ba-body"><p><strong>PC travando e desligando sozinho durante os jogos.</strong> Temperatura chegava a 98°C. Pasta térmica ressecada e cooler entupido de poeira.</p></div>
+        <div class="ba-label after">✅ Depois</div>
+        <div class="ba-body"><p><strong>Temperatura caiu para 65°C</strong> após limpeza interna + troca de pasta térmica. PC rodando jogos pesados sem travar por mais de 2 horas seguidas.</p></div>
+      </div>
+
+      <div class="ba-card fade-up">
+        <div class="ba-label before">❌ Antes</div>
+        <div class="ba-body"><p><strong>Computador com vírus bancário</strong> que mostrava propagandas o tempo todo e tentava roubar senhas. O cliente não conseguia mais acessar o homebanking com segurança.</p></div>
+        <div class="ba-label after">✅ Depois</div>
+        <div class="ba-body"><p><strong>Vírus removido completamente</strong>, sistema formatado e protegido. Dados e arquivos pessoais preservados. Antivírus configurado e cliente orientado sobre segurança.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="depoimentos">
+  <div class="container section-pad">
+    <div class="section-header centered fade-up">
+      <span class="section-label">O que dizem os clientes</span>
+      <h2 class="section-title">Avaliações Reais</h2>
+      <p class="section-sub">Mais de 500 clientes atendidos. Veja o que eles falam sobre o serviço.</p>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="review-card fade-up">
+        <div class="google-badge">Google ⭐</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Meu notebook estava uma tartaruga. Chamei o Tech Rex, formatou no mesmo dia e instalou um SSD. Agora parece que comprei um computador novo. Super recomendo!"</p>
+        <div class="review-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Ana Cláudia S.</div>
+            <div class="author-tag">📍 Boa Viagem, Recife</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="google-badge">Google ⭐</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Atendimento excelente! Resolvi tudo de forma remota sem precisar sair de casa. Rápido, pontual e o preço foi muito justo. Já indiquei para todos os amigos."</p>
+        <div class="review-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">Marcos Pereira</div>
+            <div class="author-tag">📍 Caruaru, PE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="google-badge">Google ⭐</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"PC estava cheio de vírus e quase não ligava mais. Me atendeu no mesmo dia, resolveu tudo em poucas horas. Muito profissional, explica tudo direitinho sem enrolação."</p>
+        <div class="review-author">
+          <div class="author-avatar">J</div>
+          <div>
+            <div class="author-name">João Felipe R.</div>
+            <div class="author-tag">📍 Olinda, PE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="google-badge">Google ⭐</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Fiz o Combo Gamer e meu PC ficou outro! Os jogos que travavam agora rodam suave. Valeu demais, atendimento top do começo ao fim!"</p>
+        <div class="review-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <div class="author-name">Pedro Henrique</div>
+            <div class="author-tag">📍 Paulista, PE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="google-badge">Google ⭐</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Uso meu computador para trabalho e não podia ficar sem. Fui bem atendida, orçamento na hora e o serviço foi entregue antes do prazo. Nota 10!"</p>
+        <div class="review-author">
+          <div class="author-avatar">F</div>
+          <div>
+            <div class="author-name">Fernanda Melo</div>
+            <div class="author-tag">📍 Recife, PE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="google-badge">Google ⭐</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Achei o site, mandei mensagem e em 10 minutos já tinha orçamento. Serviço feito no dia, honesto e sem cobrar nada a mais. É técnico de confiança!"</p>
+        <div class="review-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Roberto Alves</div>
+            <div class="author-tag">📍 Camaragibe, PE</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container section-pad">
+    <div class="section-header centered fade-up">
+      <span class="section-label">Dúvidas</span>
+      <h2 class="section-title">Perguntas Frequentes</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Vocês atendem na minha região?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Atendemos Recife e toda a Região Metropolitana: Olinda, Caruaru, Paulista, Camaragibe, Jaboatão dos Guararapes, Cabo de Santo Agostinho, São Lourenço da Mata e mais. Não tem certeza? Manda uma mensagem que a gente verifica!</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Quanto tempo demora o serviço?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">A maioria dos serviços é feita no mesmo dia (formatação, remoção de vírus, limpeza). Para serviços mais complexos como upgrade de hardware, o prazo máximo é de 24 horas. Sempre informamos o prazo antes de começar.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Meus arquivos ficam seguros durante a formatação?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Sim! Antes de qualquer formatação fazemos um backup dos seus arquivos importantes (fotos, documentos, vídeos). Você não perde nada. Isso está incluído no serviço sem custo adicional.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Como funciona o serviço remoto?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Você baixa um programa de acesso remoto (gratuito e seguro), compartilha o código com a gente e o técnico acessa seu computador de forma controlada. Você pode ver tudo o que é feito na tela em tempo real. Ideal para configurações, erros simples e instalações.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Tem garantia nos serviços?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Sim! Todos os serviços têm garantia. Formatações: 30 dias. Remoção de vírus: 15 dias. Limpeza e pasta térmica: 90 dias. Se o problema voltar dentro do prazo, retornamos sem custo adicional.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Quais as formas de pagamento?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Aceitamos PIX (à vista), cartão de crédito em até 3x sem juros, cartão de débito e dinheiro. Para combos, aceitamos parcelamento. Sem taxa de serviço adicional.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contato">
+  <div class="container">
+    <div class="cta-box fade-up">
+      <span class="cta-label">🚀 Chama agora</span>
+      <h2 class="cta-title">Seu computador merece funcionar de verdade.</h2>
+      <p class="cta-sub">Não deixe para depois. Manda uma mensagem agora e resolva hoje mesmo — orçamento sempre grátis.</p>
+      <a href="https://wa.me/5581997431353?text=Olá!%20Vim%20pelo%20site%20da%20Tech%20Rex%20e%20preciso%20de%20ajuda%20com%20meu%20computador.%20Pode%20me%20atender?" class="btn-wpp" target="_blank" rel="noopener" style="display:inline-flex; font-size:22px; padding:20px 44px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp Agora
+      </a>
+      <div class="cta-info">
+        <div class="cta-info-item">
+          <span>📍</span>
+          <span><strong>Recife</strong> e Região Metropolitana</span>
+        </div>
+        <div class="cta-info-item">
+          <span>⏰</span>
+          <span>Seg–Sáb, <strong>8h às 20h</strong></span>
+        </div>
+        <div class="cta-info-item">
+          <span>💬</span>
+          <span>Resposta em <strong>minutos</strong></span>
+        </div>
+        <div class="cta-info-item">
+          <span>💳</span>
+          <span><strong>PIX · Cartão · Dinheiro</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo-icon">TR</div>
+    <div class="logo-text">Tech <span>Rex</span> Informática</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#hero">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#combos">Combos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#depoimentos">Avaliações</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Tech Rex Informática · Recife–PE · Todos os direitos reservados</p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/5581997431353?text=Olá!%20Vim%20pelo%20site%20e%20preciso%20de%20ajuda%20com%20meu%20computador!" class="floating-wpp" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <div class="floating-pulse"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // FAQ Toggle
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const siblings = entry.target.parentElement.querySelectorAll('.fade-up:not(.visible)');
+        let delay = 0;
+        siblings.forEach(sib => {
+          if (sib === entry.target || entry.target.contains(sib)) {
+            setTimeout(() => sib.classList.add('visible'), delay);
+            delay += 60;
+          }
+        });
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--green)' : '';
+    });
+  });
+</script>
+</body>
+</html>
